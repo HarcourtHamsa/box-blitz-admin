@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="theme-color" content="#4CAF50" />
+    <title>Create User | Boxblitz</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="ico/blitzicon.ico" rel="shortcut icon" />
+    <style>
+      body{background:#f7f9fb}
+      .wrap{max-width:960px;margin:3rem auto}
+      .card{border:0;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+      .btn-primary{background:#4CAF50;border-color:#4CAF50}
+      .form-section-title{margin-top:1rem;margin-bottom:.5rem;font-weight:600}
+      .alert{display:none}
+      .step{display:none}
+      .step.active{display:block}
+      .stepper{display:flex;list-style:none;padding:0;margin:0 0 1rem 0}
+      .stepper li{flex:1;text-align:center;position:relative}
+      .stepper .circle{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #bbb;color:#bbb;background:#fff;font-weight:600}
+      .stepper li.active .circle{border-color:#4CAF50;color:#4CAF50}
+      .stepper li::after{content:"";position:absolute;top:14px;left:50%;right:-50%;height:2px;background:#e0e0e0;z-index:-1}
+      .stepper li:last-child::after{display:none}
+      .actions{display:flex;justify-content:space-between;gap:.5rem}
+      .actions .spacer{flex:1}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="m-0">Create New User</h4>
+        <div>
+          <a href="admin-users.html" class="btn btn-outline-secondary btn-sm">Back</a>
+          <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="alert alert-danger" id="errorBox"></div>
+          <div class="alert alert-success" id="successBox" style="display:none"></div>
+          <ul class="stepper" id="stepper">
+            <li class="active"><span class="circle">1</span></li>
+            <li><span class="circle">2</span></li>
+            <li><span class="circle">3</span></li>
+            <li><span class="circle">4</span></li>
+            <li><span class="circle">5</span></li>
+          </ul>
+          <form id="createForm">
+            <div class="step active" id="step-1">
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label>Tracking ID</label>
+                  <input type="text" class="form-control" id="trackingId" readonly />
+                  <small class="form-text text-muted">Automatically generated (TRX-XXXXXXXX)</small>
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Service Type</label>
+                  <select class="form-control" id="serviceType">
+                    <option value="">Select service</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Express">Express</option>
+                    <option value="Overnight">Overnight</option>
+                    <option value="Freight">Freight</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Mode of Transport</label>
+                  <select class="form-control" id="mot">
+                    <option value="">Select mode</option>
+                    <option value="Air">Air</option>
+                    <option value="Sea">Sea</option>
+                    <option value="Road">Road</option>
+                    <option value="Rail">Rail</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="step" id="step-2">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label>Location</label>
+                  <input type="text" class="form-control" id="location" />
+                </div>
+                <div class="form-group col-md-6">
+                  <label>Destination</label>
+                  <input type="text" class="form-control" id="destination" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label>Weight</label>
+                  <input type="text" class="form-control" id="weight" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Total Freight</label>
+                  <input type="text" class="form-control" id="totalFreight" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Payment Mode</label>
+                  <select class="form-control" id="paymentMode">
+                    <option value="">Select payment</option>
+                    <option value="Prepaid">Prepaid</option>
+                    <option value="Collect">Collect</option>
+                    <option value="COD">Cash on Delivery</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="step" id="step-3">
+              <div class="form-section-title">Sender</div>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label>Name</label>
+                  <input type="text" class="form-control" id="senderName" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Email</label>
+                  <input type="text" class="form-control" id="senderEmail" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Address</label>
+                  <input type="text" class="form-control" id="senderAddress" />
+                </div>
+              </div>
+              <div class="form-section-title">Receiver</div>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label>Name</label>
+                  <input type="text" class="form-control" id="receiverName" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Email</label>
+                  <input type="text" class="form-control" id="receiverEmail" />
+                </div>
+                <div class="form-group col-md-4">
+                  <label>Address</label>
+                  <input type="text" class="form-control" id="receiverAddress" />
+                </div>
+              </div>
+            </div>
+            <div class="step" id="step-4">
+              <div class="form-section-title">Schedule</div>
+              <div class="form-row">
+                <div class="form-group col-md-3">
+                  <label>ETA</label>
+                  <input type="date" class="form-control" id="eta" />
+                </div>
+                <div class="form-group col-md-3">
+                  <label>ETD</label>
+                  <input type="date" class="form-control" id="etd" />
+                </div>
+                <div class="form-group col-md-3">
+                  <label>FMT</label>
+                  <input type="date" class="form-control" id="fmt" />
+                </div>
+                <div class="form-group col-md-3">
+                  <label>Delivery Day</label>
+                  <input type="date" class="form-control" id="deliveryDay" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label>Item Type</label>
+                  <select class="form-control" id="itemType">
+                    <option value="">Select item type</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Perishable">Perishable</option>
+                    <option value="Fragile">Fragile</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label>Consignment Details</label>
+                  <input type="text" class="form-control" id="consignmentDetails" />
+                </div>
+              </div>
+            </div>
+            <div class="step" id="step-5">
+              <div class="form-section-title">Review</div>
+              <div id="reviewBox" class="mb-3 text-muted"></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-outline-secondary" id="prevBtn">Back</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+              <button type="submit" class="btn btn-primary" id="saveBtn" style="display:none">Create User</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+      var BASE_URL = "https://box-blitz-server-fc1acaedeebc.herokuapp.com";
+      function requireAuth(){
+        var raw = localStorage.getItem("admin_session");
+        if(!raw){ window.location.href = "admin-login.html"; return null; }
+        try{ var s = JSON.parse(raw); if(!s || !s.loggedIn){ window.location.href = "admin-login.html"; return null; } return s; }catch(e){ window.location.href = "admin-login.html"; return null; }
+      }
+      function logout(){
+        localStorage.removeItem("admin_session");
+        window.location.href = "admin-login.html";
+      }
+      function showError(msg){ $("#errorBox").text(msg).show(); }
+      function showSuccess(msg){ $("#successBox").text(msg).show(); }
+      function genTrackingId(){
+        var n = Math.floor(10000000 + Math.random()*90000000);
+        return "TRX-" + n;
+      }
+      function collect(){
+        return {
+          trackingId: $("#trackingId").val().trim(),
+          serviceType: $("#serviceType").val().trim(),
+          mot: $("#mot").val().trim(),
+          location: $("#location").val().trim(),
+          destination: $("#destination").val().trim(),
+          weight: $("#weight").val().trim(),
+          totalFreight: $("#totalFreight").val().trim(),
+          paymentMode: $("#paymentMode").val().trim(),
+          senderName: $("#senderName").val().trim(),
+          senderEmail: $("#senderEmail").val().trim(),
+          senderAddress: $("#senderAddress").val().trim(),
+          receiverName: $("#receiverName").val().trim(),
+          receiverEmail: $("#receiverEmail").val().trim(),
+          receiverAddress: $("#receiverAddress").val().trim(),
+          eta: $("#eta").val().trim(),
+          etd: $("#etd").val().trim(),
+          fmt: $("#fmt").val().trim(),
+          deliveryDay: $("#deliveryDay").val().trim(),
+          itemType: $("#itemType").val().trim(),
+          consignmentDetails: $("#consignmentDetails").val().trim()
+        };
+      }
+      function createUser(payload){
+        return $.ajax({
+          type: "POST",
+          url: BASE_URL + "/auth/register",
+          dataType: "json",
+          data: payload,
+          timeout: 30000
+        });
+      }
+      function setStep(n){
+        var steps = $(".step");
+        steps.removeClass("active");
+        $("#step-"+n).addClass("active");
+        var items = $("#stepper li");
+        items.removeClass("active");
+        items.each(function(idx){
+          if(idx <= n-1){ $(this).addClass("active"); }
+        });
+        $("#prevBtn").toggle(n>1);
+        $("#nextBtn").toggle(n<5);
+        $("#saveBtn").toggle(n===5);
+        if(n===5){ renderReview(); }
+      }
+      function validateStep(n){
+        var required = [];
+        if(n===1){ required = ["serviceType","mot"]; }
+        if(n===2){ required = ["location","destination"]; }
+        if(n===3){ required = ["senderName","receiverName"]; }
+        var ok = true;
+        required.forEach(function(id){
+          var el = $("#"+id);
+          if(!el.val() || !el.val().trim()){
+            ok = false;
+            el.addClass("is-invalid");
+            el.on("input", function(){ $(this).removeClass("is-invalid"); });
+          }
+        });
+        if(!ok){ showError("Please fill required fields"); }
+        return ok;
+      }
+      function renderReview(){
+        var p = collect();
+        var html = ''+
+          '<div><b>Tracking ID:</b> '+p.trackingId+'</div>'+
+          '<div><b>Service Type:</b> '+p.serviceType+' | <b>MOT:</b> '+p.mot+'</div>'+
+          '<div><b>Route:</b> '+p.location+' → '+p.destination+'</div>'+
+          '<div><b>Weight:</b> '+p.weight+' | <b>Total Freight:</b> '+p.totalFreight+' | <b>Payment:</b> '+p.paymentMode+'</div>'+
+          '<div class="mt-2"><b>Sender:</b> '+p.senderName+' ('+p.senderEmail+'), '+p.senderAddress+'</div>'+
+          '<div><b>Receiver:</b> '+p.receiverName+' ('+p.receiverEmail+'), '+p.receiverAddress+'</div>'+
+          '<div class="mt-2"><b>Schedule:</b> ETA '+p.eta+', ETD '+p.etd+', FMT '+p.fmt+', Delivery '+p.deliveryDay+'</div>'+
+          '<div><b>Item:</b> '+p.itemType+' — '+p.consignmentDetails+'</div>';
+        $("#reviewBox").html(html);
+      }
+      $(function(){
+        requireAuth();
+        $("#logoutBtn").on("click", logout);
+        // initialize auto tracking id
+        if(!$("#trackingId").val()){
+          $("#trackingId").val(genTrackingId());
+        }
+        var current = 1;
+        setStep(current);
+        $("#prevBtn").on("click", function(){
+          $("#errorBox").hide();
+          if(current>1){ current--; setStep(current); }
+        });
+        $("#nextBtn").on("click", function(){
+          $("#errorBox").hide();
+          if(validateStep(current)){
+            if(current<5){ current++; setStep(current); }
+          }
+        });
+        $("#createForm").on("submit", function(e){
+          e.preventDefault();
+          $("#saveBtn").prop("disabled", true).text("Creating...");
+          $("#errorBox").hide(); $("#successBox").hide();
+          if(!$("#trackingId").val().trim()){
+            $("#trackingId").val(genTrackingId());
+          }
+          var payload = collect();
+          createUser(payload).done(function(res){
+            showSuccess("User created successfully");
+            setTimeout(function(){ window.location.href = "admin-users.html"; }, 800);
+          }).fail(function(xhr){
+            var msg = "Create failed";
+            if(xhr && xhr.responseJSON && (xhr.responseJSON.message || xhr.responseJSON.error)){
+              msg = xhr.responseJSON.message || xhr.responseJSON.error;
+            }
+            showError(msg);
+          }).always(function(){
+            $("#saveBtn").prop("disabled", false).text("Create User");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta name="theme-color" content="#4CAF50" />
+    <title>Edit User | Boxblitz</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="ico/blitzicon.ico" rel="shortcut icon" />
+    <style>
+      body {
+        background: #f7f9fb;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 3rem auto;
+      }
+      .card {
+        border: 0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      }
+      .btn-primary {
+        background: #4caf50;
+        border-color: #4caf50;
+      }
+      .form-section-title {
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+      .alert {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="m-0">Edit User</h4>
+        <div>
+          <a href="admin-users.html" class="btn btn-outline-secondary btn-sm"
+            >Back</a
+          >
+          <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="alert alert-danger" id="errorBox"></div>
+          <form id="editForm">
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label>Tracking ID</label>
+                <input type="text" class="form-control" id="trackingId" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Service Type</label>
+                <input type="text" class="form-control" id="serviceType" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Mode of Transport</label>
+                <input type="text" class="form-control" id="mot" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label>Location</label>
+                <input type="text" class="form-control" id="location" />
+              </div>
+              <div class="form-group col-md-6">
+                <label>Destination</label>
+                <input type="text" class="form-control" id="destination" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label>Weight</label>
+                <input type="text" class="form-control" id="weight" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Total Freight</label>
+                <input type="text" class="form-control" id="totalFreight" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Payment Mode</label>
+                <input type="text" class="form-control" id="paymentMode" />
+              </div>
+            </div>
+            <div class="form-section-title">Sender</div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label>Name</label>
+                <input type="text" class="form-control" id="senderName" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Email</label>
+                <input type="text" class="form-control" id="senderEmail" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Address</label>
+                <input type="text" class="form-control" id="senderAddress" />
+              </div>
+            </div>
+            <div class="form-section-title">Receiver</div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label>Name</label>
+                <input type="text" class="form-control" id="receiverName" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Email</label>
+                <input type="text" class="form-control" id="receiverEmail" />
+              </div>
+              <div class="form-group col-md-4">
+                <label>Address</label>
+                <input type="text" class="form-control" id="receiverAddress" />
+              </div>
+            </div>
+            <div class="form-section-title">Schedule</div>
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label>ETA</label>
+                <input type="text" class="form-control" id="eta" />
+              </div>
+              <div class="form-group col-md-3">
+                <label>ETD</label>
+                <input type="text" class="form-control" id="etd" />
+              </div>
+              <div class="form-group col-md-3">
+                <label>FMT</label>
+                <input type="text" class="form-control" id="fmt" />
+              </div>
+              <div class="form-group col-md-3">
+                <label>Delivery Day</label>
+                <input type="text" class="form-control" id="deliveryDay" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label>Item Type</label>
+                <input type="text" class="form-control" id="itemType" />
+              </div>
+              <div class="form-group col-md-6">
+                <label>Consignment Details</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="consignmentDetails"
+                />
+              </div>
+            </div>
+            <div class="text-right">
+              <button type="submit" class="btn btn-primary" id="saveBtn">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+      var BASE_URL = "https://box-blitz-server-fc1acaedeebc.herokuapp.com";
+      function requireAuth() {
+        var raw = localStorage.getItem("admin_session");
+        if (!raw) {
+          window.location.href = "admin-login.html";
+          return null;
+        }
+        try {
+          var s = JSON.parse(raw);
+          if (!s || !s.loggedIn) {
+            window.location.href = "admin-login.html";
+            return null;
+          }
+          return s;
+        } catch (e) {
+          window.location.href = "admin-login.html";
+          return null;
+        }
+      }
+      function logout() {
+        localStorage.removeItem("admin_session");
+        window.location.href = "admin-login.html";
+      }
+      function qs(k) {
+        var p = new URLSearchParams(window.location.search);
+        return p.get(k);
+      }
+      function showError(msg) {
+        $("#errorBox").text(msg).show();
+      }
+      function fillForm(u) {
+        $("#trackingId").val(u.trackingId || "");
+        $("#serviceType").val(u.serviceType || "");
+        $("#mot").val(u.mot || "");
+        $("#location").val(u.location || "");
+        $("#destination").val(u.destination || "");
+        $("#weight").val(u.weight || "");
+        $("#totalFreight").val(u.totalFreight || "");
+        $("#paymentMode").val(u.paymentMode || "");
+        $("#senderName").val(u.senderName || "");
+        $("#senderEmail").val(u.senderEmail || "");
+        $("#senderAddress").val(u.senderAddress || "");
+        $("#receiverName").val(u.receiverName || "");
+        $("#receiverEmail").val(u.receiverEmail || "");
+        $("#receiverAddress").val(u.receiverAddress || "");
+        $("#eta").val(u.eta || "");
+        $("#etd").val(u.etd || "");
+        $("#fmt").val(u.fmt || "");
+        $("#deliveryDay").val(u.deliveryDay || "");
+        $("#itemType").val(u.itemType || "");
+        $("#consignmentDetails").val(u.consignmentDetails || "");
+      }
+      function collect() {
+        return {
+          trackingId: $("#trackingId").val().trim(),
+          serviceType: $("#serviceType").val().trim(),
+          mot: $("#mot").val().trim(),
+          location: $("#location").val().trim(),
+          destination: $("#destination").val().trim(),
+          weight: $("#weight").val().trim(),
+          totalFreight: $("#totalFreight").val().trim(),
+          paymentMode: $("#paymentMode").val().trim(),
+          senderName: $("#senderName").val().trim(),
+          senderEmail: $("#senderEmail").val().trim(),
+          senderAddress: $("#senderAddress").val().trim(),
+          receiverName: $("#receiverName").val().trim(),
+          receiverEmail: $("#receiverEmail").val().trim(),
+          receiverAddress: $("#receiverAddress").val().trim(),
+          eta: $("#eta").val().trim(),
+          etd: $("#etd").val().trim(),
+          fmt: $("#fmt").val().trim(),
+          deliveryDay: $("#deliveryDay").val().trim(),
+          itemType: $("#itemType").val().trim(),
+          consignmentDetails: $("#consignmentDetails").val().trim(),
+        };
+      }
+      function fetchAllUsers() {
+        return $.ajax({
+          type: "GET",
+          url: BASE_URL + "/users",
+          dataType: "json",
+        });
+      }
+      function updateUser(id, payload) {
+        return $.ajax({
+          type: "PUT",
+          url:
+            BASE_URL + "/users/" + encodeURIComponent(id) + "/profile/update",
+          dataType: "json",
+          data: payload,
+          timeout: 30000,
+        });
+      }
+      $(function () {
+        requireAuth();
+        $("#logoutBtn").on("click", logout);
+        var id = qs("id");
+        if (!id) {
+          showError("Missing user id");
+          return;
+        }
+        fetchAllUsers()
+          .done(function (res) {
+            var list = res && (res.data || res.users || res);
+            var arr = Array.isArray(list) ? list : list.users || [];
+            var u = arr.find(function (x) {
+              return x._id === id;
+            });
+            if (!u) {
+              showError("User not found");
+              return;
+            }
+            window.__user = u;
+            fillForm(u);
+          })
+          .fail(function () {
+            showError("Failed to load user");
+          });
+        $("#editForm").on("submit", function (e) {
+          e.preventDefault();
+          $("#saveBtn").prop("disabled", true).text("Saving...");
+          $("#errorBox").hide();
+          var payload = collect();
+          updateUser(id, payload)
+            .done(function () {
+              window.location.href = "admin-users.html";
+            })
+            .fail(function (xhr) {
+              var msg = "Update failed";
+              if (
+                xhr &&
+                xhr.responseJSON &&
+                (xhr.responseJSON.message || xhr.responseJSON.error)
+              ) {
+                msg = xhr.responseJSON.message || xhr.responseJSON.error;
+              }
+              showError(msg);
+            })
+            .always(function () {
+              $("#saveBtn").prop("disabled", false).text("Save Changes");
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
