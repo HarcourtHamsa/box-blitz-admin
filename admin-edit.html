@@ -89,6 +89,15 @@
                 <label>Payment Mode</label>
                 <input type="text" class="form-control" id="paymentMode" />
               </div>
+              <div class="form-group col-md-4">
+                <label>Description</label>
+                <textarea
+                  class="form-control"
+                  id="description"
+                  rows="3"
+                  cols="4"
+                ></textarea>
+              </div>
             </div>
             <div class="form-section-title">Sender</div>
             <div class="form-row">
@@ -205,6 +214,7 @@
         $("#weight").val(u.weight || "");
         $("#totalFreight").val(u.totalFreight || "");
         $("#paymentMode").val(u.paymentMode || "");
+        $("#description").val(u.description || "");
         $("#senderName").val(u.senderName || "");
         $("#senderEmail").val(u.senderEmail || "");
         $("#senderAddress").val(u.senderAddress || "");
@@ -228,6 +238,7 @@
           weight: $("#weight").val().trim(),
           totalFreight: $("#totalFreight").val().trim(),
           paymentMode: $("#paymentMode").val().trim(),
+          description: $("#description").val().trim(),
           senderName: $("#senderName").val().trim(),
           senderEmail: $("#senderEmail").val().trim(),
           senderAddress: $("#senderAddress").val().trim(),
